@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Do bus lane cameras speed up NYC buses?</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #ddd; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1a1a1a; }
+  .slide {
+    width: 13.333in; height: 7.5in; margin: 0.3in auto; padding: 0.45in 0.6in;
+    background: #fff; position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+    page-break-after: always; break-after: page;
+  }
+  @media print { html, body { background: #fff; } .slide { margin: 0; } }
+  .kicker { font-size: 16pt; color: #2166ac; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 0.12in; }
+  h1 { font-size: 40pt; line-height: 1.1; margin: 0 0 0.3in; }
+  h2 { font-size: 30pt; line-height: 1.15; margin: 0 0 0.25in; }
+  p, li { font-size: 21pt; line-height: 1.35; }
+  .muted { color: #555; }
+  .red { color: #b2182b; }
+  .blue { color: #2166ac; }
+  .fig { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  .fig img { max-width: 100%; max-height: 100%; }
+  .note { font-size: 14pt; color: #555; margin: 0.1in 0 0; }
+  .page { position: absolute; right: 0.35in; bottom: 0.25in; font-size: 12pt; color: #999; }
+
+  .title-slide { justify-content: center; padding-left: 0.9in; padding-right: 0.9in; }
+  .title-slide h1 { font-size: 46pt; }
+  .quote { border-left: 6px solid #b2182b; padding: 0.05in 0 0.05in 0.3in; margin: 0.15in 0 0.35in; }
+  .quote p { margin: 0; font-size: 24pt; }
+  .quote .src { font-size: 14pt; color: #666; margin-top: 0.08in; }
+  .author { font-size: 18pt; color: #555; margin-top: 0.3in; }
+
+  .cols { display: grid; grid-template-columns: 4.4in 1fr; gap: 0.5in; flex: 1; }
+  .card { border: 2px solid #d0d0d0; border-radius: 10px; padding: 0.14in 0.22in; margin-bottom: 0.17in; }
+  .card b { display: block; font-size: 18pt; }
+  .card span { font-size: 14pt; color: #555; }
+  .calc { display: grid; grid-template-columns: 1fr auto; column-gap: 0.25in; row-gap: 0.2in; align-items: end; font-size: 20pt; }
+  .calc .lab { color: #444; font-size: 17pt; line-height: 1.35; }
+  .calc .big { color: #1a1a1a; font-size: 22pt; }
+  .calc .num { font-size: 24pt; }
+  .calc .num { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .calc .rule { grid-column: 1 / -1; border-top: 2px solid #333; height: 0; }
+  .ex-title { font-size: 20pt; font-weight: 700; margin: 0 0 0.15in; }
+  .ex-foot { font-size: 16pt; color: #555; margin-top: 0.25in; }
+
+  .limits { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5in; }
+  .limits ul { margin: 0; padding-left: 0.3in; }
+  .limits li { font-size: 17pt; margin-bottom: 0.1in; }
+  h3 { font-size: 20pt; margin: 0 0 0.1in; }
+  .ai { margin-top: auto; border-top: 2px solid #ddd; padding-top: 0.15in; font-size: 14.5pt; line-height: 1.4; color: #333; }
+</style>
+</head>
+<body>
+
+<section class="slide title-slide">
+  <div class="kicker">EDAV final project</div>
+  <h1>Do bus lane cameras speed up NYC buses?</h1>
+  <p>Since 2019 the MTA has put cameras on buses to ticket cars that block bus lanes. In 2024 the cameras started ticketing double parking and blocked bus stops too.</p>
+  <div class="quote">
+    <p>MTA, March 2025: buses with cameras move <b class="red">5% faster</b> in bus lanes and busways.</p>
+    <div class="src">MTA officials to the MTA board, reported by Streetsblog NYC, March 25, 2025</div>
+  </div>
+  <p><b>Can the MTA's own open data show that speed-up?</b></p>
+  <div class="author">Tomas Jankauskas</div>
+  <div class="page">1</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Data and method</div>
+  <h2>Year before vs year after, compared with routes that had no cameras</h2>
+  <div class="cols">
+    <div>
+      <div class="card"><b>MTA camera routes and detections</b><span>81 routes with start dates; 7.4 million detections, Oct 2019 to Sep 2026</span></div>
+      <div class="card"><b>MTA bus speeds</b><span>Monthly, by route and by segment between major stops</span></div>
+      <div class="card"><b>NYC DOT bus lane map</b><span>Where the lanes are, and when they opened</span></div>
+      <p class="note">All three are public on the New York State and New York City open data portals.</p>
+    </div>
+    <div>
+      <div class="ex-title">One route: B35 in Brooklyn, cameras from Sept 2024</div>
+      <div class="calc">
+        <span class="lab">B35 rush-hour speed, year before &rarr; year after<br><b class="big">5.16 &rarr; 5.21 mph</b></span><span class="num blue">+0.99%</span>
+        <span class="lab">minus: 173 routes without cameras, same months (median)</span><span class="num">+0.25%</span>
+        <span class="rule"></span>
+        <span class="lab"><b>B35 compared with routes without cameras</b></span><span class="num blue">+0.74%</span>
+      </div>
+      <p class="ex-foot">Before = Sept 2023 to Aug 2024. After = Oct 2024 to Sept 2025.<br>
+      Done for every camera route, then for segments inside bus lanes.</p>
+    </div>
+  </div>
+  <div class="page">2</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Takeaway 1</div>
+  <div class="fig"><img src="../figs/talk/t1_routes.png" alt="Dot plot of 55 camera routes, almost all within 2% of zero, far from the +5% MTA line"></div>
+  <p class="note">Each dot is one route. Zero means it changed exactly as much as routes without cameras did over the same months.</p>
+  <div class="page">3</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Takeaway 2</div>
+  <div class="fig"><img src="../figs/talk/t2_lanes.png" alt="Three dots near zero for mostly bus lane, partial lane and little or no lane segments, far from the +5% MTA line"></div>
+  <p class="note">Small sample: 26 bus-lane segments on 10 routes that got cameras between Sept 2024 and Nov 2025. Segments where a lane opened or changed within a year of the camera start are left out.</p>
+  <div class="page">4</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Takeaway 3</div>
+  <div class="fig"><img src="../figs/talk/t3_detections.png" alt="Stacked bars of detections by type: double parking 3.0 million, bus stop 2.6 million, bus lane 1.8 million, each split into ticketed, exempt and not processed"></div>
+  <p class="note">Commercial vehicles may double park for up to 20 minutes, so 17% of double-parking detections are exempt.</p>
+  <div class="page">5</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">What this can't tell you</div>
+  <h2>I could not find the speed-up in the open data. That is not proof it isn't there.</h2>
+  <div class="limits">
+    <div>
+      <h3>Limits</h3>
+      <ul>
+        <li>No experiment: congestion pricing, the Queens bus redesign and new lanes all arrived around the same time.</li>
+        <li>The bus-lane result rests on 10 routes.</li>
+        <li>The MTA may measure its 5% differently. The speed data don't say which buses carry cameras.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Next</h3>
+      <ul>
+        <li>Ask the MTA how the 5% was measured.</li>
+        <li>Repeat as the 2026 routes complete a full year with cameras.</li>
+        <li>Use bus location data to follow the actual path through each lane.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ai"><b>AI use:</b> Claude (Anthropic) was used throughout this project: brainstorming the topic, designing and writing the R code that pulls and analyzes the data, and drafting the graphs, these slides, the write-up and my speaker notes. I reviewed the methods and results and am responsible for everything presented.</div>
+  <div class="page">6</div>
+</section>
+
+</body>
+</html>

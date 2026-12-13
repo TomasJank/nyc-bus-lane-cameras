@@ -1,0 +1,4 @@
+spec,routes,median_change,fell,halved,median_change_tickets
+Main: months 3-12 vs 15-24 (same calendar months),12,-0.11441061821394805,7,1,-0.28230156463436984
+"Same, leaving out Jan-Feb (Feb 2026 spike)",12,-0.2685261413899749,9,1,-0.3755421956301901
+"Months 3-5 vs 12-14 (more routes, different seasons)",18,-0.26619345949310225,14,4,-0.3749014433534885

@@ -1,0 +1,226 @@
+---
+title: "Do bus lane cameras speed up NYC buses?"
+author: "Tomas Jankauskas, STAT GR5702 (EDAV), Fall 2026"
+date: "December 2026"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    self_contained: true
+    theme: flatly
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE, out.width = "100%", fig.align = "center")
+fig <- \(f) knitr::include_graphics(file.path("figs", f))
+```
+
+## The question
+
+The MTA started putting cameras on buses in October 2019 to ticket cars blocking bus lanes. In 2024 the program, now called ACE (Automated Camera Enforcement), was expanded to double parking and blocked bus stops. The routes table I used lists 81 routes with camera start dates. The cameras add to enforcement that already existed: NYC DOT has run stationary, street-mounted bus lane cameras since November 2010 ([NYC DOT bus lane camera report, 2024](https://www.nyc.gov/html/dot/downloads/pdf/bus-lane-camera-report.pdf)).
+
+In March 2025 MTA officials told their board that buses with cameras move 5% faster in bus-only lanes and busways ([Streetsblog NYC, March 25, 2025](https://nyc.streetsblog.org/2025/03/25/freeze-frame-bus-mounted-cameras-are-speeding-up-buses-in-and-out-of-bus-lanes)). The article gives no baseline period or comparison group. The MTA publishes the data needed to check the claim, so I asked:
+
+1. Did whole routes get faster after cameras started, compared with routes that did not get cameras?
+2. Did the parts of routes that run in bus lanes get faster?
+3. What do the cameras actually catch, and how much of it becomes a ticket?
+4. Do drivers learn, i.e. do detections fall the longer a route has had cameras?
+
+This matters because the program is growing quickly and is sold on the speed gain. If the gain shows up in the public data, it is easy to show. If it does not, that is worth knowing too.
+
+Everything below describes associations in observational data. Cameras arrived on different routes at different times, and other things changed in the same years: COVID in 2020-21, congestion pricing on January 5, 2025, the Queens bus network redesign in June and August 2025, new bus lanes, and ridership recovering.
+
+## Data
+
+| Dataset | Source | What I used it for |
+|---|---|---|
+| [MTA Bus Automated Camera Enforcement Violations](https://data.ny.gov/d/kh8p-hcbm) | data.ny.gov `kh8p-hcbm` | Every detection: type, status, route, stop, time, hashed plate (7.6 million rows) |
+| [MTA Bus Automated Camera Enforced Routes](https://data.ny.gov/d/ki2b-sg5y) | data.ny.gov `ki2b-sg5y` | Which routes have cameras and from when |
+| [MTA Bus Speeds](https://data.ny.gov/d/cudb-vcni) | data.ny.gov `cudb-vcni` | Monthly bus-miles and bus-hours by route, day type and period |
+| [MTA Bus Route Segment Speeds: 2023-2024](https://data.ny.gov/d/58t6-89vi) and [Beginning 2025](https://data.ny.gov/d/kufs-yh3x) | data.ny.gov | Speeds between consecutive timepoint stops, by hour |
+| [MTA Central Business District Bus Speeds](https://data.ny.gov/d/r6db-kkzj) | data.ny.gov `r6db-kkzj` | Speeds inside vs outside the congestion pricing zone |
+| [Bus Lanes - Local Streets](https://data.cityofnewyork.us/d/ycrg-ses3) | data.cityofnewyork.us `ycrg-ses3` | NYC DOT bus lane map with opening dates |
+
+All data was pulled on December 13, 2026 through the Socrata API. To keep files small, I aggregated on the server (sums by route, month, segment and status), so no file in `data/` is over 10 MB. The hashed plate ID was used only to count tickets per vehicle.
+
+## How I built it
+
+### The comparison
+
+The same design runs through questions 1 and 2. For each camera route I take its speed in the 12 months before cameras started and the 12 months after, leaving out the start month. That gives a percent change. Over the same calendar months I compute the same change for comparison routes, which are routes with no camera start within two years either side. The result for the camera route is its own change minus the median change of the comparison routes.
+
+Worked example: B35 in Brooklyn got cameras in September 2024. Its speed in the MTA's weekday peak period (each month's total bus-miles divided by total bus-hours, averaged over the 12 months) went from 5.16 mph (Sept 2023 to Aug 2024) to 5.21 mph (Oct 2024 to Sept 2025), which is +0.99%. Over the same months the median of 173 comparison routes changed +0.25%. B35's result is +0.74%.
+
+I chose this over a regression because every number is a before/after percentage and a subtraction that can be checked by hand. The "95% interval" next to each median comes from resampling routes with replacement 2,000 times. In plain words, it is the range the median moves within if I had happened to get a somewhat different set of routes.
+
+Comparison routes must have the same service type (Select Bus Service vs local/limited) where there are enough of them. For 9 SBS routes there were fewer than 5 SBS comparison routes, so I used local and limited routes instead. A route's own local twin (M15 for M15+) is never used as its comparison.
+
+### Bus lanes on segments
+
+The segment speed data splits each route into stretches between timepoints, the major stops where the schedule is checked. To decide which segments run in bus lanes:
+
+1. I drew a straight line between the two timepoints.
+2. I placed a point every 50 feet along that line.
+3. I counted the share of points within 200 feet of a DOT bus lane, working in New York State Plane coordinates (feet).
+4. Segments with 50% or more are "mostly bus lane", 10-50% are "partial", and under 10% are "little or no lane".
+
+Segment speed is trip-weighted: the sum of distance times trips divided by the sum of time times trips. I only used camera routes with a full year of segment data on both sides. Segment data starts in 2023, so that means routes starting between September 2024 and November 2025: 30 routes in five start months.
+
+I left out three kinds of segments:
+
+- Segments where a lane opened or changed within a year of the camera start, because the speed change would be the lane, not the camera.
+- Segments inside the congestion pricing zone, which I show separately.
+- Segments that share a street with another camera route that started earlier.
+
+Of 50 camera-route segments in the "mostly bus lane" class, 26 survive these rules.
+
+```{r}
+fig("q2_validation_map.png")
+```
+
+**Checking the classification.** I checked it three ways.
+
+1. *Maps of three corridors I know have lanes.* On the local routes M15 (1st/2nd Av), Bx12 (Fordham Rd) and B44 (Nostrand Av), the method marks the known lanes as mostly bus lane (shares of 1.00). It fails on Select Bus Service segments whose timepoints are miles apart. For the Bx12 SBS, the straight line cuts across the Bronx and scores 0.04-0.13 on a route that is mostly bus lane.
+2. *A check against where the cameras themselves see lane violations.* I matched each camera detection to the nearest segment of its own route. 61.8% of bus-lane detections fall on "mostly bus lane" segments, even though those segments are only 11% of route miles. Double-parking detections go the other way: 61% of them fall on "little or no lane" segments.
+3. *Buffer distance.* I first tried 100 feet, which missed lanes on wide avenues: Second Avenue from 126th to 96th Street scored only 0.55. 200 feet fixes that without reaching the next avenue, which is about 400 feet away. I picked the buffer from the maps before computing any speed result.
+
+### Cleaning decisions
+
+- **Route names.** The routes table has 102 rows for 81 routes; the 21 original routes appear twice because they were re-enrolled in ACE in 2024. "M14+" runs as two branches in the speed data (M14A+ and M14D+), and "SIM1/SIM1C" is one row for two routes. I split both.
+- **Missing values in the violations file.** 7,597,185 rows, and the violation ID is unique. 184 rows have no status and were dropped from outcome shares. 10,749 have no route, 17,857 no stop and 68,313 no vehicle ID. About 34,000 detections carry route IDs that are not in the routes table (mostly Q10/Q80 and BX28/BX38).
+- **Reporting lag.** A normal month has about 300,000 detections. October 2026 has 108,000 (6% ticketed), November 71,000 and December 10,000 (0% ticketed), because tickets are posted weeks after the detection. Everything about outcomes stops at September 2026, which leaves 7.4 million detections.
+- **April 2026.** Only 10.7% of detections were ticketed and 58% were marked "technical issue". This looks like a processing outage. I left it in and labeled it.
+- **Segments.** 17 of 6,088 segments had no coordinates and were dropped. The segment tables label many local routes as "School", so I took each route's service type from the route speed table.
+- **Lane dates.** 513 lane records list several dates, and I used the latest. 34 had two-digit years like "5/26/63" that first parsed as 2063; I corrected these to the 1900s. None of them falls in a 2023-26 window.
+- **Speed column descriptions.** The route speed dataset's column descriptions swap time and mileage. The column names are right, which I confirmed from the speeds they produce.
+
+## Findings
+
+### 1. Whole routes barely moved
+
+```{r}
+fig("talk/t1_routes.png")
+```
+
+Across 55 camera routes, the median route changed **+0.6%** relative to comparison routes over the same months (95% interval −0.1% to +0.9%). 33 of 55 were faster than their comparison routes, and 44 of 55 moved by less than 2% either way. Two routes reached +5%: Q6, whose window straddles the Queens bus redesign, and M34+, which started in 2020 when everything moved because of COVID. M14A+/M14D+ are not included because their cameras started in July 2019, before a full year of speed data exists.
+
+The result barely changes when I alter the choices:
+
+| Version | Median | 95% interval | Routes |
+|---|---|---|---|
+| Main | +0.60% | −0.08 to +0.88 | 55 |
+| Same-type comparison routes only | +0.41% | −0.16 to +0.77 | 46 |
+| Comparison routes that never got cameras | +0.45% | −0.11 to +0.73 | 55 |
+| 6-month windows | −0.11% | −0.48 to +0.53 | 63 |
+| Drop starts with COVID in the window | +0.60% | −0.08 to +0.88 | 49 |
+| Expansion routes only (2024-25) | +0.29% | −0.21 to +0.74 | 35 |
+| My proposal's original rules | +0.36% | −0.18 to +0.64 | 55 |
+| Old routes adding double-parking and bus-stop cameras (2024) | +0.45% | +0.16 to +1.13 | 22 |
+
+The MTA's 5% is for bus lanes, which cover only part of a route. So this result does not contradict the MTA by itself, but it shows that any gain is small compared with a whole trip.
+
+### 2. No gain where the lanes are
+
+```{r}
+fig("talk/t2_lanes.png")
+```
+
+On segments that are mostly bus lane, camera routes changed **−0.5%** relative to comparison segments with the same lane status (95% interval −1.3% to +0.6%; 26 segments on 10 routes). Partial-lane and no-lane segments were both +0.3%. The trip-weighted totals agree: on camera routes, mostly-lane segments went from 6.18 to 6.15 mph, while comparison mostly-lane segments went from 7.09 to 7.18 mph. On individual routes, 4 of 10 gained on their bus-lane segments, and only BX5 (+5.6%, two segments) passed 5%.
+
+```{r}
+fig("q2_sensitivity.png")
+```
+
+No version of the check comes near +5%.
+
+- Midday hours give +0.8%.
+- The pricing zone alone gives +1.5%, but that rests on 3 routes, so its narrow interval is not real precision.
+- Using only short segments, where the lane classification is most reliable, gives −1.1%.
+
+```{r}
+fig("q2_cbd_context.png")
+```
+
+I kept the pricing zone separate because speeds there jumped when congestion pricing began. Local, limited and SBS buses in the zone ran 2.7% faster in February-November 2025 than in the same months of 2024, compared with 0.7% in the rest of the city. Any route crossing the zone would get that boost whether or not it had cameras.
+
+### 3. What the cameras catch
+
+```{r}
+fig("talk/t3_detections.png")
+```
+
+From October 2019 to September 2026 the cameras made 7.4 million detections, and 44% never became a ticket. The largest reasons were:
+
+| Reason not ticketed | Share of all detections |
+|---|---|
+| Technical issue | 13.0% |
+| Plate or owner information missing | 7.9% |
+| Commercial vehicle stopped under 20 minutes (exempt) | 7.8% |
+| Emergency vehicle | 6.6% |
+| Bus or paratransit | 4.9% |
+
+Three quarters of detections are not bus-lane violations: 40% are double parking and 36% are blocked bus stops. Double parking is ticketed least (52%) because 17% of those detections are commercial vehicles within the 20-minute exemption. Bus-lane detections are concentrated at rush hour, when the lanes are in force. Bus-stop and double-parking detections peak around midday.
+
+```{r}
+fig("q3_ticketed_by_month.png")
+```
+
+The ticketed share is not stable. It was 65-70% from mid-2023 through 2024, fell below 50% in winter 2025-26, and recovered to about 58% in summer 2026. That swing is bigger than any speed change in this project, and it comes from processing, not from drivers.
+
+### 4. Do drivers learn? Mixed
+
+```{r}
+fig("q4_route_changes.png")
+```
+
+For the 12 routes that got cameras in September 2024, I divided detections by the bus-miles run on the route each month. The second year (months 15-24) was a median **11% lower** than the first (months 3-12, after the two-month warning period), and 7 of 12 routes fell. The answer depends on the window:
+
+- Leaving out January and February, when a citywide spike in bus-lane detections appeared in 2026, gives −27%.
+- Comparing months 3-5 with months 12-14 across 18 routes also gives −27%.
+
+Tickets fell more than detections, partly because the ticketed share dropped across the city in 2025. Individual routes range from −68% (S46) to +128% (Q5). I would call this suggestive at best.
+
+Repeat offenders are less concentrated than I expected:
+
+- 1.6 million plates received 4.1 million tickets, and 55% of plates got exactly one.
+- The top 1% of plates hold 13% of tickets.
+
+## What didn't work or surprised me
+
+- **I could not reproduce the 5%.** It does not appear for whole routes, for lane segments, in midday hours, or for any group of routes. The MTA's number may be measured differently: on selected corridors, against the same route before cameras with no comparison group, or using GPS data that is not public.
+- **Long SBS segments defeat the straight-line lane test.** Making the buffer bigger starts catching parallel avenues. I added the short-segment check instead of trying to fix the classification.
+- **The usable bus-lane sample is small.** Segment data starts in 2023, so only 2024-25 camera starts have a full year on both sides. After honest exclusions, 26 segments on 10 routes are left.
+- **The cameras mostly catch something else.** I expected bus lanes to dominate. Since 2025, bus stops and double parking are 85% of detections.
+- **Unexplained anomalies.**
+  - In February 2026, bus-lane detections more than doubled citywide, mostly on M101 and Q5.
+  - BX38 detections stop after January 2026.
+  - I could not find an explanation for either.
+
+## Limitations
+
+- **No experiment.** The MTA chose which routes got cameras and when, probably the slow and congested ones. The comparison routes remove citywide trends, not things specific to one route.
+- **Other changes at the same time.** I handled congestion pricing, new lanes and the Queens redesign by excluding or checking them separately. I did not model ridership or service changes.
+- **The lane classification uses straight lines between timepoints,** not the bus's actual path. It works well for short local segments and poorly for long SBS ones.
+- **Speeds average all buses on a route,** and the MTA does not publish how many of them carry cameras. If only a fraction do, any effect is diluted.
+- **The "learning" rate uses all bus-miles on the route,** not miles run by camera buses.
+- **Outcome shares mix behavior with processing:** the reporting lag, the April 2026 outage and the drift in the ticketed share.
+
+## How to reproduce
+
+From the project folder, with R 4.6 and the packages tidyverse, sf, httr2, ragg and scales:
+
+```
+Rscript R/01_fetch.R            # pulls the data, 20-30 min
+Rscript R/02_route_speeds.R     # question 1
+Rscript R/03_segment_lanes.R    # lane classification, 4 min
+Rscript R/04_segment_speeds.R   # question 2
+Rscript R/05_violations.R       # question 3
+Rscript R/06_learning.R         # question 4
+Rscript R/07_talk_figures.R     # the three presentation figures
+```
+
+`01_fetch.R` skips files that already exist, so delete `data/` to start fresh. I ran the whole pipeline from an empty `data/` folder on December 13, 2026 and got the same numbers. The source data is updated monthly, so a later pull will add months and may shift recent results.
+
+## AI use
+
+I used Claude (Anthropic) throughout this project: brainstorming the topic, designing and writing the R code that pulls and analyzes the data, and drafting the graphs, slides, this write-up and my speaker notes. I reviewed the methods and results and am responsible for everything presented.

@@ -1,0 +1,94 @@
+type,year,outcome,n,share
+Bus lane,2019,Exempt: bus or paratransit,3917,0.1749988830809096
+Bus lane,2019,Exempt: emergency vehicle,1733,0.07742483134521735
+Bus lane,2019,Not processed: technical issue or other,7774,0.3473171603449046
+Bus lane,2019,Ticketed,7561,0.3378010096948577
+Bus lane,2019,Not processed: plate or owner info missing,775,0.03462449180181388
+Bus lane,2019,Exempt: other,623,0.027833623732296833
+Bus lane,2020,Not processed: plate or owner info missing,4285,0.036393748938338716
+Bus lane,2020,Exempt: bus or paratransit,8373,0.07111431968744691
+Bus lane,2020,Exempt: emergency vehicle,13870,0.11780193647018855
+Bus lane,2020,Exempt: other,5291,0.044937998980805166
+Bus lane,2020,Not processed: technical issue or other,22475,0.19088669950738915
+Bus lane,2020,Ticketed,63446,0.5388652964158315
+Bus lane,2021,Not processed: plate or owner info missing,4900,0.04911591355599214
+Bus lane,2021,Exempt: bus or paratransit,8881,0.08902008740627881
+Bus lane,2021,Exempt: emergency vehicle,11629,0.11656509362094543
+Bus lane,2021,Exempt: other,5888,0.059019285513812594
+Bus lane,2021,Not processed: technical issue or other,17557,0.17598532536786818
+Bus lane,2021,Ticketed,50909,0.5102942945351029
+Bus lane,2022,Not processed: plate or owner info missing,6305,0.05503041728854093
+Bus lane,2022,Exempt: bus or paratransit,14844,0.1295593202586997
+Bus lane,2022,Exempt: emergency vehicle,15245,0.1330592722543706
+Bus lane,2022,Exempt: other,4538,0.039607935552006146
+Bus lane,2022,Not processed: technical issue or other,7992,0.06975465423790946
+Bus lane,2022,Ticketed,65649,0.5729884004084732
+Bus lane,2023,Not processed: plate or owner info missing,20647,0.07086543906917678
+Bus lane,2023,Exempt: bus or paratransit,21980,0.07544061368433698
+Bus lane,2023,Exempt: emergency vehicle,22710,0.07794614816975855
+Bus lane,2023,Exempt: other,9831,0.03374234181668411
+Bus lane,2023,Not processed: technical issue or other,17678,0.06067512141545537
+Bus lane,2023,Ticketed,198509,0.6813303358445882
+Bus lane,2024,Not processed: plate or owner info missing,27041,0.07285340948891343
+Bus lane,2024,Exempt: bus or paratransit,21657,0.0583479268259827
+Bus lane,2024,Exempt: emergency vehicle,29601,0.07975051863027723
+Bus lane,2024,Exempt: other,18687,0.050346202548697365
+Bus lane,2024,Not processed: technical issue or other,25217,0.06793921922569174
+Bus lane,2024,Ticketed,243879,0.657054718861977
+Bus lane,2024,"Exempt: commercial vehicle, under 20 min",5088,0.013708004418460543
+Bus stop,2024,Not processed: plate or owner info missing,35106,0.06314823808752901
+Bus stop,2024,Exempt: bus or paratransit,16170,0.029086395769251525
+Bus stop,2024,"Exempt: commercial vehicle, under 20 min",33833,0.06085838145090209
+Bus stop,2024,Exempt: emergency vehicle,38064,0.068469051859047
+Bus stop,2024,Exempt: other,16297,0.029314841796629073
+Bus stop,2024,Not processed: technical issue or other,41525,0.07469465580198946
+Bus stop,2024,Ticketed,374935,0.6744284352346518
+Double parking,2024,Not processed: plate or owner info missing,31680,0.05886550124866215
+Double parking,2024,Exempt: bus or paratransit,11153,0.020723703769770483
+Double parking,2024,"Exempt: commercial vehicle, under 20 min",73653,0.13685671601855154
+Double parking,2024,Ticketed,354747,0.6591654031394935
+Double parking,2024,Exempt: emergency vehicle,22592,0.04197883220359139
+Double parking,2024,Exempt: other,8848,0.01644071827803544
+Double parking,2024,Not processed: technical issue or other,35503,0.06596912534189558
+Bus stop,2025,Not processed: plate or owner info missing,97029,0.08266109623561424
+Bus stop,2025,Exempt: bus or paratransit,69221,0.058970861727168714
+Bus stop,2025,"Exempt: commercial vehicle, under 20 min",9649,0.008220191051927174
+Bus stop,2025,Exempt: emergency vehicle,112479,0.09582328420869693
+Bus stop,2025,Exempt: other,49197,0.04191198457681223
+Bus stop,2025,Not processed: technical issue or other,150757,0.12843313736297907
+Bus stop,2025,Ticketed,685485,0.5839794448368016
+Double parking,2025,Not processed: plate or owner info missing,107867,0.08567482216439984
+Double parking,2025,"Exempt: commercial vehicle, under 20 min",233006,0.1850681636945326
+Double parking,2025,Exempt: emergency vehicle,67685,0.05375972575669485
+Double parking,2025,Not processed: technical issue or other,126095,0.10015265744685582
+Double parking,2025,Ticketed,653180,0.5187970402564518
+Double parking,2025,Exempt: bus or paratransit,35091,0.027871500872101336
+Double parking,2025,Exempt: other,36104,0.02867608980896374
+Bus lane,2025,Not processed: plate or owner info missing,38714,0.09665837752544167
+Bus lane,2025,Exempt: bus or paratransit,23610,0.05894777841028253
+Bus lane,2025,"Exempt: commercial vehicle, under 20 min",9453,0.023601581927674746
+Bus lane,2025,Exempt: emergency vehicle,39922,0.09967442650128332
+Bus lane,2025,Exempt: other,27004,0.06742167760234093
+Bus lane,2025,Not processed: technical issue or other,31839,0.07949336369356143
+Bus lane,2025,Ticketed,229982,0.5742027943394153
+Bus stop,2026,Not processed: plate or owner info missing,86861,0.09662430641766671
+Bus stop,2026,Exempt: bus or paratransit,68663,0.07638082397803675
+Bus stop,2026,"Exempt: commercial vehicle, under 20 min",5859,0.006517560370029234
+Bus stop,2026,Exempt: emergency vehicle,55802,0.062074228327081635
+Bus stop,2026,Exempt: other,36923,0.04107320046809855
+Bus stop,2026,Not processed: technical issue or other,159948,0.1779263946177566
+Bus stop,2026,Ticketed,484900,0.5394034858213306
+Double parking,2026,Not processed: plate or owner info missing,92090,0.07711819625990565
+Double parking,2026,Exempt: bus or paratransit,31860,0.026680266400701425
+Double parking,2026,"Exempt: commercial vehicle, under 20 min",201768,0.16896497147321798
+Double parking,2026,Exempt: other,50398,0.04220439629825959
+Double parking,2026,Not processed: technical issue or other,248609,0.20819065755216512
+Double parking,2026,Ticketed,534135,0.44729642479405696
+Double parking,2026,Exempt: emergency vehicle,35281,0.02954508722169325
+Bus lane,2026,Not processed: plate or owner info missing,33072,0.08940359755405251
+Bus lane,2026,Exempt: bus or paratransit,24449,0.06609302602198325
+Bus lane,2026,"Exempt: commercial vehicle, under 20 min",4352,0.01176476948945442
+Bus lane,2026,Exempt: emergency vehicle,23019,0.06222730442963035
+Bus lane,2026,Exempt: other,22198,0.060007893641293476
+Bus lane,2026,Not processed: technical issue or other,73272,0.19807633042998718
+Bus lane,2026,Ticketed,189556,0.5124270784335988

@@ -1,0 +1,22 @@
+type,outcome,n,share
+Bus lane,Exempt: bus or paratransit,127711,0.07144963122969497
+Bus lane,Exempt: emergency vehicle,157729,0.0882436037947284
+Bus lane,Not processed: technical issue or other,203804,0.1140208802932931
+Bus lane,Ticketed,1049491,0.5871518109550767
+Bus lane,Not processed: plate or owner info missing,135739,0.07594100346475688
+Bus lane,Exempt: other,94060,0.05262312810537158
+Bus lane,"Exempt: commercial vehicle, under 20 min",18893,0.010569942157078302
+Bus stop,Not processed: plate or owner info missing,218996,0.08330952564819989
+Bus stop,Exempt: bus or paratransit,154054,0.05860456658663987
+Bus stop,"Exempt: commercial vehicle, under 20 min",49341,0.0187700930839277
+Bus stop,Exempt: emergency vehicle,206345,0.07849688610695084
+Bus stop,Exempt: other,102417,0.03896103896103896
+Bus stop,Not processed: technical issue or other,352230,0.13399383650416194
+Bus stop,Ticketed,1545320,0.5878640531090807
+Double parking,Not processed: plate or owner info missing,231637,0.07743573543004903
+Double parking,Exempt: bus or paratransit,78104,0.026109993999354805
+Double parking,"Exempt: commercial vehicle, under 20 min",508427,0.1699660186304154
+Double parking,Ticketed,1542062,0.5155079069782991
+Double parking,Exempt: emergency vehicle,125558,0.04197376096705663
+Double parking,Exempt: other,95350,0.0318752935552402
+Double parking,Not processed: technical issue or other,410207,0.13713129043958486

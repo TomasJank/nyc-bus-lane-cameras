@@ -1,0 +1,39 @@
+group,class,cbd,new_lane,shared,n,stage
+Camera routes,Little or no lane,FALSE,FALSE,FALSE,164,eligible
+Camera routes,Little or no lane,FALSE,FALSE,TRUE,4,eligible
+Camera routes,Partial lane,FALSE,FALSE,FALSE,38,eligible
+Camera routes,Partial lane,FALSE,FALSE,TRUE,7,eligible
+Camera routes,Partial lane,FALSE,TRUE,FALSE,10,eligible
+Camera routes,Partial lane,FALSE,TRUE,TRUE,1,eligible
+Camera routes,Partial lane,TRUE,FALSE,FALSE,2,eligible
+Camera routes,Mostly bus lane,FALSE,FALSE,FALSE,26,eligible
+Camera routes,Mostly bus lane,FALSE,TRUE,FALSE,14,eligible
+Camera routes,Mostly bus lane,FALSE,TRUE,TRUE,2,eligible
+Camera routes,Mostly bus lane,TRUE,FALSE,FALSE,7,eligible
+Camera routes,Mostly bus lane,TRUE,TRUE,FALSE,1,eligible
+Comparison routes,Little or no lane,FALSE,FALSE,FALSE,5005,eligible
+Comparison routes,Little or no lane,FALSE,FALSE,TRUE,526,eligible
+Comparison routes,Little or no lane,TRUE,FALSE,FALSE,143,eligible
+Comparison routes,Little or no lane,TRUE,FALSE,TRUE,18,eligible
+Comparison routes,Partial lane,FALSE,FALSE,FALSE,612,eligible
+Comparison routes,Partial lane,FALSE,FALSE,TRUE,227,eligible
+Comparison routes,Partial lane,FALSE,TRUE,FALSE,33,eligible
+Comparison routes,Partial lane,FALSE,TRUE,TRUE,33,eligible
+Comparison routes,Partial lane,TRUE,FALSE,FALSE,162,eligible
+Comparison routes,Partial lane,TRUE,FALSE,TRUE,44,eligible
+Comparison routes,Partial lane,TRUE,TRUE,FALSE,11,eligible
+Comparison routes,Partial lane,TRUE,TRUE,TRUE,5,eligible
+Comparison routes,Mostly bus lane,FALSE,FALSE,FALSE,146,eligible
+Comparison routes,Mostly bus lane,FALSE,FALSE,TRUE,243,eligible
+Comparison routes,Mostly bus lane,FALSE,TRUE,FALSE,20,eligible
+Comparison routes,Mostly bus lane,FALSE,TRUE,TRUE,62,eligible
+Comparison routes,Mostly bus lane,TRUE,FALSE,FALSE,52,eligible
+Comparison routes,Mostly bus lane,TRUE,FALSE,TRUE,73,eligible
+Comparison routes,Mostly bus lane,TRUE,TRUE,FALSE,7,eligible
+Comparison routes,Mostly bus lane,TRUE,TRUE,TRUE,17,eligible
+Camera routes,Little or no lane,NA,NA,NA,164,main
+Camera routes,Partial lane,NA,NA,NA,38,main
+Camera routes,Mostly bus lane,NA,NA,NA,26,main
+Comparison routes,Little or no lane,NA,NA,NA,5005,main
+Comparison routes,Partial lane,NA,NA,NA,612,main
+Comparison routes,Mostly bus lane,NA,NA,NA,146,main
