@@ -159,7 +159,7 @@ From October 2019 to September 2026 the cameras made 7.4 million detections, and
 | Emergency vehicle | 6.6% |
 | Bus or paratransit | 4.9% |
 
-Three quarters of detections are not bus-lane violations: 40% are double parking and 36% are blocked bus stops. Double parking is ticketed least (52%) because 17% of those detections are commercial vehicles within the 20-minute exemption. Bus-lane detections are concentrated at rush hour, when the lanes are in force. Bus-stop and double-parking detections peak around midday.
+Three quarters of detections are not bus-lane violations: 40% are double parking and 35% are blocked bus stops. Double parking is ticketed least (52%) because 17% of those detections are commercial vehicles within the 20-minute exemption. Bus-lane detections are concentrated at rush hour, when the lanes are in force. Bus-stop and double-parking detections peak around midday.
 
 ```{r}
 fig("q3_ticketed_by_month.png")
