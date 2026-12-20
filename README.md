@@ -50,4 +50,4 @@ report.Rmd/.html    the write-up
 
 ## AI use
 
-Claude (Anthropic) was used throughout this project: brainstorming the topic, designing and writing the R code that pulls and analyzes the data, and drafting the graphs, slides, write-up and speaker notes. I reviewed the methods and results and am responsible for everything presented.
+AI (Claude by Anthropic) was used to brainstorm the topic and generate code for this project, and I am responsible for reviewing and verifying everything presented.
