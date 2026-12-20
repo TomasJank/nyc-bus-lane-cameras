@@ -4,7 +4,7 @@ Final project for STAT GR5702 (Exploratory Data Analysis and Visualization), Col
 
 In March 2025 the MTA said buses with cameras move 5% faster in bus lanes. This project uses the MTA's and NYC DOT's own open data to check that claim. It compares each camera route's speed in the year before and the year after cameras arrived with routes that did not get cameras over the same months, at the route level and on segments inside bus lanes. It also looks at what the cameras actually catch.
 
-Short answer: I could not find the speed-up in the open data. Whole routes changed +0.6% relative to comparison routes. Bus-lane segments changed −0.5% (26 segments on 10 routes). 76% of camera detections are double parking or blocked bus stops rather than bus lanes, and 44% never become a ticket. See `report.html` for the full write-up.
+Short answer: I couldn't find the speed-up in the open data. Whole routes changed +0.6% relative to comparison routes. Bus-lane segments changed −0.5% (26 segments on 10 routes). 76% of camera detections are double parking or blocked bus stops rather than bus lanes, and 44% never become a ticket. See `report.html` for the full write-up.
 
 ## Data
 
