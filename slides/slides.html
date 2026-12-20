@@ -56,7 +56,8 @@
   .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; margin-top: 40px; }
   h3 { font-size: 22px; font-weight: 700; margin: 0 0 12px; }
   .cols p { font-size: 22px; line-height: 1.35; margin: 0 0 14px; }
-  .ai { margin-top: auto; font-size: 17px; line-height: 1.45; color: #000; max-width: 1060px; }
+  .statement { margin: 40px 0 0; font-size: 26px; line-height: 1.4; color: #000; max-width: 1000px; }
+  .statement + .statement { margin-top: 20px; }
 </style>
 </head>
 <body>
@@ -66,7 +67,7 @@
   <p class="claim">MTA, March 2025: buses with cameras move 5% faster in bus lanes and busways.</p>
   <p class="src">MTA officials to the MTA board, reported by Streetsblog NYC, March 25, 2025</p>
   <p class="ask">Can the MTA's own open data show that speed-up?</p>
-  <p class="author">Tomas Jankauskas</p>
+  <p class="author">Tomas Jankauskas (tj2645)</p>
   <div class="lane"><span>BUS ONLY</span></div>
 </section>
 
@@ -134,8 +135,13 @@
       <p>Use bus location data to follow the actual path through each lane.</p>
     </div>
   </div>
-  <div class="ai"><b>AI use:</b> Claude (Anthropic) was used throughout this project: brainstorming the topic, designing and writing the R code that pulls and analyzes the data, and drafting the graphs, these slides, the write-up and my speaker notes. I reviewed the methods and results and am responsible for everything presented.</div>
   <div class="num">6</div>
+</section>
+
+<section class="slide">
+  <h2>AI use statement</h2>
+  <p class="statement">AI (Claude by Anthropic) was used to brainstorm the topic and generate code for this project, and I am responsible for reviewing and verifying everything presented.</p>
+  <div class="num">7</div>
 </section>
 
 </body>

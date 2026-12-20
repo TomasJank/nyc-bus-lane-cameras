@@ -44,7 +44,7 @@ R/                  numbered scripts, run in order; 00_common.R holds shared hel
 data/               raw aggregates from the API and result tables (q1_* ... q4_*)
 figs/               analysis figures, one set per question
 figs/talk/          the three presentation figures
-slides/             slides.html and slides.pdf (6 slides, 5-minute talk)
+slides/             slides.html and slides.pdf (7 slides, 5-minute talk)
 report.Rmd/.html    the write-up
 ```
 

@@ -223,4 +223,4 @@ Rscript R/07_talk_figures.R     # the three presentation figures
 
 ## AI use
 
-I used Claude (Anthropic) throughout this project: brainstorming the topic, designing and writing the R code that pulls and analyzes the data, and drafting the graphs, slides, this write-up and my speaker notes. I reviewed the methods and results and am responsible for everything presented.
+AI (Claude by Anthropic) was used to brainstorm the topic and generate code for this project, and I am responsible for reviewing and verifying everything presented.
